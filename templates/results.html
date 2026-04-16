@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Poll Results{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Results</h1>
+    <p class="subtitle">{{ poll.question }}</p>
+
+    <div class="results-list">
+        {% for option in options %}
+        {% set percentage = (option.votes_count / total_votes * 100) if total_votes > 0 else 0 %}
+        <div class="result-item">
+            <div class="result-header">
+                <span class="option-text">{{ option.text }}</span>
+                <span class="vote-stats">{{ option.votes_count }} votes ({{ "%.1f"|format(percentage) }}%)</span>
+            </div>
+            <div class="progress-bg">
+                <div class="progress-bar" style="width: 0%;" data-width="{{ percentage }}%"></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="total-count">
+        Total Votes: {{ total_votes }}
+    </div>
+</div>
+
+<script>
+    // Animate progress bars on load
+    window.addEventListener('load', () => {
+        const bars = document.querySelectorAll('.progress-bar');
+        setTimeout(() => {
+            bars.forEach(bar => {
+                bar.style.width = bar.getAttribute('data-width');
+            });
+        }, 300);
+    });
+</script>
+{% endblock %}

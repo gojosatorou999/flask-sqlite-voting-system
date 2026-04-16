@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Cast Your Vote{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ poll.question }}</h1>
+    <p class="subtitle">Select one option to cast your vote.</p>
+
+    <form action="{{ url_for('vote', poll_id=poll.id) }}" method="POST">
+        <div class="options-list">
+            {% for option in poll.options %}
+            <label class="option-item">
+                <input type="radio" name="option" value="{{ option.id }}" required>
+                <div class="option-label">{{ option.text }}</div>
+            </label>
+            {% endfor %}
+        </div>
+        
+        <button type="submit" class="btn-vote">Cast Vote</button>
+    </form>
+</div>
+{% endblock %}
